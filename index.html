@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赵万铭 (Wanming Zhao) · Embodied AI & VLA</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #1f2937;
+      transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #4f46e5); border: none; color: #fff; }
+    section {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+    .metric-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .metric-val { font-size: 1.5rem; font-weight: 700; color: var(--green); }
+    .metric-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .arch-box {
+      background: #0f172a;
+      border: 1px dashed #334155;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      margin: 14px 0;
+      white-space: pre;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; color: #d1d5db; }
+    strong { color: #fff; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Embodied AI · VLA · Long-Horizon Agent</div>
+      <h1>赵万铭 (Wanming Zhao)</h1>
+      <p class="subtitle">吉林大学（985）计算机技术专业硕士（2025.09 – 至今）｜专注具身智能、视觉-语言-动作模型（VLA）、长程任务规划与闭环 Agent 系统</p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/CodeGym712" target="_blank">GitHub @CodeGym712</a>
+        <a class="btn" href="mailto:ming0x712@163.com">ming0x712@163.com</a>
+        <a class="btn" href="https://github.com/CodeGym712/research-workflow-guardrails" target="_blank">Agent Harness 项目</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>📌 核心研究：ETG-VLA（编译态神经符号规划与端侧闭环验证框架）</h2>
+      <p style="color:#d1d5db; margin-bottom:12px;">
+        针对端到端 VLA 模型在<strong>非单调长程依赖、中途环境扰动与未见物体组合</strong>下缺乏闭环纠错，而循环内大模型规划（MLLM-CoT / Code-as-Policy）存在高延迟与误判“越修越坏”的问题，提出<strong>零环境真值泄漏（Zero-Oracle）、循环内零大模型规划调用</strong>的三层执行架构。
+      </p>
+
+      <div class="arch-box">Natural Language ──▶ [L1: Epistemic Task Graph Compiler] (Once before rollout, 0 LLM calls in loop)
+                              │  Deterministic Topological Scheduler (&lt;1 ms, backtrack &amp; re-enter)
+                              ▼
+                     [L2: Fast-Slow Orthogonal Verifier &amp; Harness]
+                       ├─ Fast Motor Progress Head (~1.5 ms)
+                       ├─ On-Device 3B Causal-Delta Verifier (87.6 ms, ECE=0.80%, occlusion abstention)
+                       └─ Bayesian Log-Odds Filter + Retract-Peek Audit + Proprioceptive Patch Guard
+                              │
+                              ▼
+                     [L3: Atomic VLA Policy Library] (VLA-Adapter 0.5B / π0.5 3.4B, pure RGB + proprio)</div>
+
+      <div class="grid">
+        <div class="metric-card">
+          <div class="metric-val">71.1% vs 55.6%</div>
+          <div class="metric-label">CALVIN 90 局非单调长程评测（超越 27B 循环规划基线，提速 2.42×，FP=0）</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">92.3% vs 0%</div>
+          <div class="metric-label">LIBERO 高遮挡任务召回率（端侧 3B 差分验证超越 9× 参数 Qwen 27B，延迟降 17.5×）</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">36.0% vs 22.0%</div>
+          <div class="metric-label">LIBERO 中途隐藏扰动恢复率（较官方 π0.5 提升 1.64×，假阳性压降 78.9%）</div>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">PyTorch</span><span class="tag">JAX (OpenPI)</span><span class="tag">π0.5 (3.4B)</span>
+        <span class="tag">VLA-Adapter</span><span class="tag">Qwen-VL (3B)</span><span class="tag">LoRA</span>
+        <span class="tag">CALVIN</span><span class="tag">LIBERO</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🛠 开源项目与工程实践</h2>
+      <ul>
+        <li>
+          <strong><a href="https://github.com/CodeGym712/research-workflow-guardrails" style="color:var(--accent); text-decoration:none;">research-workflow-guardrails</a></strong>：
+          面向科研与工程协作的 Agent Harness、可复用 Skills 与自动化评测脚本（<code>evals / tests / skills</code>），用评测驱动 Agent 行为收敛。
+        </li>
+        <li>
+          <strong><a href="https://github.com/CodeGym712/lerobot-vla-benchmark1.001" style="color:var(--accent); text-decoration:none;">lerobot-vla-benchmark1.001</a></strong>（持续更新中）：
+          基于 Hugging Face LeRobot 复现与基准评测 ACT、Diffusion Policy 与 SmolVLA，对比动作分块、DDIM 加速与异步推理延迟权衡。
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🏆 荣誉与技能</h2>
+      <ul>
+        <li><strong>主要荣誉</strong>：国家奖学金、优秀毕业生；全国大学生电子设计竞赛辽宁省二等奖、光电设计竞赛东北赛区二等奖、蓝桥杯辽宁省二等奖。</li>
+        <li><strong>技术栈</strong>：Python, PyTorch, JAX (OpenPI), LeRobot, LoRA, Flow Matching, Diffusion Policy, ACT, CALVIN / LIBERO, Unitree SDK2, Linux, Git。</li>
+      </ul>
+    </section>
+
+    <footer>© 2026 Wanming Zhao · Built for Embodied AI &amp; VLA Research/Engineering</footer>
+  </div>
+</body>
+</html>
